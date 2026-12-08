@@ -116,7 +116,7 @@ class PineconeIndex:
         return int(self._index.describe_index_stats()["total_vector_count"])
 
     def upsert(self, ids: list[str], vectors: np.ndarray, metadata: list[dict]) -> None:
-        self._index.upsert(vectors=list(zip(ids, np.asarray(vectors).tolist(), metadata)))
+        self._index.upsert(vectors=list(zip(ids, np.asarray(vectors).tolist(), metadata, strict=True)))
 
     def query(self, vector: np.ndarray, top_k: int) -> list[Match]:
         res = self._index.query(
